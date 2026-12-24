@@ -1,0 +1,1599 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VELTRO — Smart tools. Better work. A better world.</title>
+  <meta name="description" content="VELTRO is a global productivity platform offering powerful, minimalist, privacy-first tools for freelancers, teams, and everyday work." />
+  <meta property="og:title" content="VELTRO — Smart tools. Better work. A better world." />
+  <meta property="og:description" content="Powerful, simple tools designed to save time, simplify everyday work, and help you achieve more." />
+  <meta property="og:type" content="website" />
+
+  <!-- Dynamic SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%23062c22'/%3E%3Cpath d='M9 11L18 26L27 11H22.2L18 18.6L13.8 11H9Z' fill='%2310b981'/%3E%3Ccircle cx='18' cy='10' r='2.3' fill='%236ee7b7'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Plus Jakarta Sans, Inter, and Noto Sans Arabic -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            forest: {
+              950: '#041f18',
+              900: '#062c22',
+              800: '#0b3d2e',
+              700: '#11523f',
+            },
+            emerald: {
+              400: '#34d399',
+              500: '#10b981',
+              600: '#059669',
+            },
+            mint: {
+              100: '#d1fae5',
+              300: '#6ee7b7',
+            },
+            surface: {
+              light: '#ffffff',
+              soft: '#f4f6f5',
+              border: '#e5e9e7',
+              dark: '#111815',
+              darkcard: '#1c2420',
+              darkborder: '#2a3630',
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'Inter', '"Noto Sans Arabic"', 'system-ui', 'sans-serif'],
+            arabic: ['"Noto Sans Arabic"', 'Inter', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom subtle refinements and RTL support */
+    :root {
+      color-scheme: light;
+    }
+    html.dark {
+      color-scheme: dark;
+    }
+    html[dir="rtl"] body {
+      font-family: "Noto Sans Arabic", "Plus Jakarta Sans", Inter, sans-serif;
+    }
+    body {
+      font-family: "Plus Jakarta Sans", Inter, "Noto Sans Arabic", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .veltro-grid-bg {
+      background-image: radial-gradient(rgba(16, 185, 129, 0.14) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+    html.dark .veltro-grid-bg {
+      background-image: radial-gradient(rgba(110, 231, 183, 0.08) 1px, transparent 1px);
+    }
+    .view-fade {
+      animation: fadeIn 0.22s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Clean Print Styles for Invoice/Quote Maker */
+    @media print {
+      body * {
+        visibility: hidden !important;
+      }
+      #invoice-print-area, #invoice-print-area * {
+        visibility: visible !important;
+      }
+      #invoice-print-area {
+        position: absolute !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 28px !important;
+        box-shadow: none !important;
+        border: none !important;
+        background: #ffffff !important;
+        color: #111815 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-surface-soft text-surface-dark dark:bg-surface-dark dark:text-white transition-colors duration-200 min-h-screen flex flex-col">
+
+  <!-- Toast Notification Banner (No alert() used anywhere) -->
+  <div id="toast-container" class="fixed bottom-5 end-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- STICKY TOP HEADER -->
+  <header class="sticky top-0 z-40 border-b border-surface-border/80 dark:border-surface-darkborder bg-white/85 dark:bg-surface-dark/85 backdrop-blur-md no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Brand Logo & Wordmark -->
+      <button type="button" onclick="navigate('home')" class="flex items-center gap-2.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 rounded-xl px-1 py-1" aria-label="VELTRO Home">
+        <svg class="w-9 h-9 shrink-0 transition-transform duration-200 group-hover:scale-105" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="36" height="36" rx="10" fill="#062c22"/>
+          <path d="M9 11.5L18 26.5L27 11.5H22.2L18 19L13.8 11.5H9Z" fill="#10b981"/>
+          <circle cx="18" cy="9.5" r="2.2" fill="#6ee7b7"/>
+        </svg>
+        <span class="text-xl font-extrabold tracking-tight text-forest-900 dark:text-white">VELTRO</span>
+      </button>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden lg:flex items-center gap-1" aria-label="Primary Navigation">
+        <button data-nav="home" onclick="navigate('home')" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium transition-colors" data-i18n="nav_home">Home</button>
+        <button data-nav="tools" onclick="navigate('tools')" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium transition-colors" data-i18n="nav_tools">Tools</button>
+        <button data-nav="about" onclick="navigate('about')" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium transition-colors" data-i18n="nav_about">About</button>
+        <button data-nav="impact" onclick="navigate('impact')" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium transition-colors" data-i18n="nav_impact">Impact</button>
+        <button data-nav="contact" onclick="navigate('contact')" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium transition-colors" data-i18n="nav_contact">Contact</button>
+      </nav>
+
+      <!-- Header Actions -->
+      <div class="flex items-center gap-2">
+        <!-- Language Selector (13 languages) -->
+        <div class="relative">
+          <label for="header-lang-select" class="sr-only">Language</label>
+          <select id="header-lang-select" onchange="setLanguage(this.value)" class="appearance-none bg-surface-soft dark:bg-surface-darkcard border border-surface-border dark:border-surface-darkborder text-xs sm:text-sm font-medium rounded-lg ps-3 pe-7 py-2 text-surface-dark dark:text-white cursor-pointer focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            <option value="en">EN</option>
+            <option value="ar">AR · العربية</option>
+            <option value="fr">FR</option>
+            <option value="es">ES</option>
+            <option value="de">DE</option>
+            <option value="pt">PT</option>
+            <option value="it">IT</option>
+            <option value="tr">TR</option>
+            <option value="ru">RU</option>
+            <option value="zh">ZH · 中文</option>
+            <option value="ja">JA · 日本語</option>
+            <option value="ko">KO · 한국어</option>
+            <option value="hi">HI · हिन्दी</option>
+          </select>
+          <svg class="w-3.5 h-3.5 pointer-events-none absolute top-1/2 -translate-y-1/2 end-2 text-slate-500 dark:text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+        </div>
+
+        <!-- Theme Toggle -->
+        <button type="button" onclick="toggleTheme()" id="theme-toggle-btn" class="p-2 rounded-lg border border-surface-border dark:border-surface-darkborder bg-surface-soft dark:bg-surface-darkcard text-forest-900 dark:text-mint-300 hover:bg-emerald-500/10 transition-colors focus:outline-none focus:ring-2 focus:ring-emerald-500" aria-label="Toggle theme">
+          <svg id="icon-moon" class="w-4 h-4 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <svg id="icon-sun" class="w-4 h-4 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-2.93 1.41-1.41M17.66 6.34l1.41-1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+
+        <!-- Settings Icon Button -->
+        <button type="button" onclick="navigate('settings')" class="p-2 rounded-lg border border-surface-border dark:border-surface-darkborder bg-surface-soft dark:bg-surface-darkcard text-forest-900 dark:text-slate-200 hover:bg-emerald-500/10 transition-colors focus:outline-none focus:ring-2 focus:ring-emerald-500" aria-label="Settings">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+
+        <!-- Mobile Drawer Button -->
+        <button type="button" onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-lg border border-surface-border dark:border-surface-darkborder bg-surface-soft dark:bg-surface-darkcard text-forest-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500" aria-label="Menu">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-drawer" class="hidden lg:hidden border-t border-surface-border dark:border-surface-darkborder bg-white dark:bg-surface-darkcard px-4 py-3 space-y-1">
+      <button onclick="navigate('home'); toggleMobileMenu()" class="w-full text-start px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-surface-soft dark:hover:bg-forest-900/40" data-i18n="nav_home">Home</button>
+      <button onclick="navigate('tools'); toggleMobileMenu()" class="w-full text-start px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-surface-soft dark:hover:bg-forest-900/40" data-i18n="nav_tools">Tools</button>
+      <button onclick="navigate('about'); toggleMobileMenu()" class="w-full text-start px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-surface-soft dark:hover:bg-forest-900/40" data-i18n="nav_about">About</button>
+      <button onclick="navigate('impact'); toggleMobileMenu()" class="w-full text-start px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-surface-soft dark:hover:bg-forest-900/40" data-i18n="nav_impact">Impact</button>
+      <button onclick="navigate('contact'); toggleMobileMenu()" class="w-full text-start px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-surface-soft dark:hover:bg-forest-900/40" data-i18n="nav_contact">Contact</button>
+      <button onclick="navigate('settings'); toggleMobileMenu()" class="w-full text-start px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-surface-soft dark:hover:bg-forest-900/40" data-i18n="nav_settings">Settings</button>
+    </div>
+  </header>
+
+  <!-- MAIN APPLICATION CONTENT -->
+  <main class="flex-1 w-full">
+
+    <!-- ==================== VIEW: HOME ==================== -->
+    <section id="view-home" class="app-view view-fade">
+      <!-- Hero Section -->
+      <div class="relative overflow-hidden veltro-grid-bg border-b border-surface-border dark:border-surface-darkborder bg-white dark:bg-surface-dark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-28">
+          <div class="max-w-3xl">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-mint-100/80 dark:bg-forest-800/80 border border-emerald-500/20 text-forest-900 dark:text-mint-300 text-xs font-semibold tracking-wider uppercase mb-6">
+              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+              <span>VELTRO · Global Productivity</span>
+            </div>
+
+            <!-- Official Permanent Three-Line Slogan -->
+            <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.08] text-forest-900 dark:text-white mb-6">
+              <span class="block" data-i18n="slogan_1">Smart tools.</span>
+              <span class="block text-emerald-600 dark:text-emerald-400" data-i18n="slogan_2">Better work.</span>
+              <span class="block" data-i18n="slogan_3">A better world.</span>
+            </h1>
+
+            <p class="text-base sm:text-xl text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl mb-9" data-i18n="hero_subtitle">
+              Powerful, simple tools designed to save time, simplify everyday work, and help you achieve more.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3.5">
+              <button onclick="navigate('tools')" class="px-6 py-3.5 rounded-xl bg-forest-900 hover:bg-forest-800 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white dark:text-forest-950 font-semibold text-sm sm:text-base shadow-sm transition-all flex items-center gap-2">
+                <span data-i18n="cta_explore">Explore Tools</span>
+                <svg class="w-4 h-4 rtl:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+              </button>
+              <button onclick="navigate('impact')" class="px-6 py-3.5 rounded-xl bg-white dark:bg-surface-darkcard border border-surface-border dark:border-surface-darkborder hover:border-emerald-500/60 text-forest-900 dark:text-white font-semibold text-sm sm:text-base transition-all" data-i18n="cta_mission">
+                Discover Our Mission
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured Productivity Tools -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-widest text-emerald-600 dark:text-emerald-400 mb-2" data-i18n="featured_eyebrow">Built for real work</p>
+            <h2 class="text-2xl sm:text-3xl font-bold text-forest-900 dark:text-white" data-i18n="featured_title">Featured Productivity Tools</h2>
+          </div>
+          <button onclick="navigate('tools')" class="text-sm font-semibold text-emerald-600 dark:text-emerald-400 hover:underline inline-flex items-center gap-1 self-start sm:self-auto">
+            <span data-i18n="view_all_tools">View all tools</span>
+            <svg class="w-4 h-4 rtl:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+        </div>
+
+        <div id="home-featured-tools" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+
+      <!-- Tool Categories Overview -->
+      <div class="border-y border-surface-border dark:border-surface-darkborder bg-white dark:bg-surface-darkcard/50 py-14">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 class="text-xl sm:text-2xl font-bold text-forest-900 dark:text-white mb-6" data-i18n="categories_title">Tool Categories</h2>
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <button onclick="openToolsCategory('Freelance & Pricing')" class="text-start p-5 rounded-2xl border border-surface-border dark:border-surface-darkborder bg-surface-soft dark:bg-surface-dark hover:border-emerald-500/60 transition-all group">
+              <div class="w-10 h-10 rounded-xl bg-mint-100 dark:bg-forest-800 text-forest-900 dark:text-mint-300 flex items-center justify-center mb-3">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </div>
+              <div class="font-semibold text-forest-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400" data-i18n="cat_freelance">Freelance & Pricing</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">3 tools</div>
+            </button>
+            <button onclick="openToolsCategory('Invoicing')" class="text-start p-5 rounded-2xl border border-surface-border dark:border-surface-darkborder bg-surface-soft dark:bg-surface-dark hover:border-emerald-500/60 transition-all group">
+              <div class="w-10 h-10 rounded-xl bg-mint-100 dark:bg-forest-800 text-forest-900 dark:text-mint-300 flex items-center justify-center mb-3">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/></svg>
+              </div>
+              <div class="font-semibold text-forest-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400" data-i18n="cat_invoicing">Invoicing</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">1 tool</div>
+            </button>
+            <button onclick="openToolsCategory('Finance & Math')" class="text-start p-5 rounded-2xl border border-surface-border dark:border-surface-darkborder bg-surface-soft dark:bg-surface-dark hover:border-emerald-500/60 transition-all group">
+              <div class="w-10 h-10 rounded-xl bg-mint-100 dark:bg-forest-800 text-forest-900 dark:text-mint-300 flex items-center justify-center mb-3">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" x2="5" y1="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>
+              </div>
+              <div class="font-semibold text-forest-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400" data-i18n="cat_finance">Finance & Math</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">1 tool</div>
+            </button>
+            <button onclick="openToolsCategory('Conversion')" class="text-start p-5 rounded-2xl border border-surface-border dark:border-surface-darkborder bg-surface-soft dark:bg-surface-dark hover:border-emerald-500/60 transition-all group">
+              <div class="w-10 h-10 rounded-xl bg-mint-100 dark:bg-forest-800 text-forest-900 dark:text-mint-300 flex items-center justify-center mb-3">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
+              </div>
+              <div class="font-semibold text-forest-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400" data-i18n="cat_conversion">Conversion</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">1 tool</div>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Why Choose VELTRO & How It Works -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 grid grid-cols-1 lg:grid-cols-2 gap-12">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-widest text-emerald-600 dark:text-emerald-400 mb-2">VELTRO Philosophy</p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-forest-900 dark:text-white mb-6" data-i18n="why_title">Why Choose VELTRO?</h2>
+          <div class="space-y-4">
+            <div class="p-4 rounded-xl bg-white dark:bg-surface-darkcard border border-surface-border dark:border-surface-darkborder flex gap-3.5">
+              <div class="w-9 h-9 rounded-lg bg-mint-100 dark:bg-forest-800 text-emerald-600 dark:text-mint-300 shrink-0 flex items-center justify-center">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </div>
+              <div>
+                <h3 class="font-semibold text-forest-900 dark:text-white" data-i18n="why_1_t">Private by Design</h3>
+                <p class="text-sm text-slate-600 dark:text-slate-300 mt-0.5" data-i18n="why_1_d">All calculations run locally in your browser. Your numbers and invoices stay on your device.</p>
+              </div>
+            </div>
+            <div class="p-4 rounded-xl bg-white dark:bg-surface-darkcard border border-surface-border dark:border-surface-darkborder flex gap-3.5">
+              <div class="w-9 h-9 rounded-lg bg-mint-100 dark:bg-forest-800 text-emerald-600 dark:text-mint-300 shrink-0 flex items-center justify-center">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              </div>
+              <div>
+                <h3 class="font-semibold text-forest-900 dark:text-white" data-i18n="why_2_t">Built for the World</h3>
+                <p class="text-sm text-slate-600 dark:text-slate-300 mt-0.5" data-i18n="why_2_d">13 languages including full Arabic RTL support and multi-currency workflows.</p>
+              </div>
+            </div>
+            <div class="p-4 rounded-xl bg-white dark:bg-surface-darkcard border border-surface-border dark:border-surface-darkborder flex gap-3.5">
+              <div class="w-9 h-9 rounded-lg bg-mint-100 dark:bg-forest-800 text-emerald-600 dark:text-mint-300 shrink-0 flex items-center justify-center">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              </div>
+              <div>
+                <h3 class="font-semibold text-forest-900 dark:text-white" data-i18n="why_3_t">Fast, Honest & Free</h3>
+                <p class="text-sm text-slate-600 dark:text-slate-300 mt-0.5" data-i18n="why_3_d">No bloated accounts or fake metrics. Just crisp, reliable tools ready when you are.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <p class="text-xs font-bold uppercase tracking-widest text-emerald-600 dark:text-emerald-400 mb-2">Simple Workflow</p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-forest-900 dark:text-white mb-6" data-i18n="how_title">How It Works</h2>
+          <div class="space-y-4">
+            <div class="p-5 rounded-xl bg-white dark:bg-surface-darkcard border border-surface-border dark:border-surface-darkborder flex items-start gap-4">
+              <span class="w-8 h-8 rounded-full bg-forest-900 dark:bg-emerald-500 text-white dark:text-forest-950 font-bold text-sm flex items-center justify-center shrink-0">1</span>
+              <div>
+                <h3 class="font-semibold text-forest-900 dark:text-white" data-i18n="how_1_t">Pick Your Tool</h3>
+                <p class="text-sm text-slate-600 dark:text-slate-300 mt-0.5" data-i18n="how_1_d">Search or browse by category to open the exact calculator or invoice workspace you need.</p>
+              </div>
+            </div>
+            <div class="p-5 rounded-xl bg-white dark:bg-surface-darkcard border border-surface-border dark:border-surface-darkborder flex items-start gap-4">
+              <span class="w-8 h-8 rounded-full bg-forest-900 dark:bg-emerald-500 text-white dark:text-forest-950 font-bold text-sm flex items-center justify-center shrink-0">2</span>
+              <div>
+                <h3 class="font-semibold text-forest-900 dark:text-white" data-i18n="how_2_t">Enter Your Numbers</h3>
+                <p class="text-sm text-slate-600 dark:text-slate-300 mt-0.5" data-i18n="how_2_d">Get instant, validated results with clear formulas, currency options, and zero page reloads.</p>
+              </div>
+            </div>
+            <div class="p-5 rounded-xl bg-white dark:bg-surface-darkcard border border-surface-border dark:border-surface-darkborder flex items-start gap-4">
+              <span class="w-8 h-8 rounded-full bg-forest-900 dark:bg-emerald-500 text-white dark:text-forest-950 font-bold text-sm flex items-center justify-center shrink-0">3</span>
+              <div>
+                <h3 class="font-semibold text-forest-900 dark:text-white" data-i18n="how_3_t">Export & Move Forward</h3>
+                <p class="text-sm text-slate-600 dark:text-slate-300 mt-0.5" data-i18n="how_3_d">Print or save professional PDF invoices, refine your pricing, and get back to meaningful work.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Humanitarian Mission Spotlight -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+        <div class="rounded-3xl bg-forest-900 text-white p-8 sm:p-12 relative overflow-hidden border border-forest-700">
+          <div class="absolute -end-16 -top-16 w-64 h-64 rounded-full bg-emerald-500/15 blur-3xl pointer-events-none"></div>
+          <div class="relative max-w-2xl">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 text-mint-300 text-xs font-semibold uppercase tracking-wider mb-5">
+              Permanent Humanitarian Mission
+            </span>
+            <h2 class="text-2xl sm:text-4xl font-bold leading-tight mb-4" data-i18n="mission_heading">Your Success Can Make a Difference.</h2>
+            <p class="text-slate-200 text-base sm:text-lg leading-relaxed mb-7" data-i18n="mission_core">
+              Technology should not only make work easier. It should also help make the world better.
+            </p>
+            <button onclick="navigate('impact')" class="px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-forest-950 font-semibold text-sm transition-colors inline-flex items-center gap-2">
+              <span data-i18n="cta_mission">Discover Our Mission</span>
+              <svg class="w-4 h-4 rtl:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Final Call to Action -->
+      <div class="border-t border-surface-border dark:border-surface-darkborder bg-white dark:bg-surface-darkcard/40 py-14 text-center px-4">
+        <h2 class="text-2xl sm:text-3xl font-bold text-forest-900 dark:text-white mb-3" data-i18n="final_cta_title">Ready to simplify your work?</h2>
+        <p class="text-slate-600 dark:text-slate-300 mb-6 max-w-xl mx-auto" data-i18n="hero_subtitle">Powerful, simple tools designed to save time, simplify everyday work, and help you achieve more.</p>
+        <button onclick="navigate('tools')" class="px-7 py-3.5 rounded-xl bg-forest-900 hover:bg-forest-800 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white dark:text-forest-950 font-semibold text-sm sm:text-base transition-colors" data-i18n="cta_explore">Explore Tools</button>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: ALL TOOLS ==================== -->
+    <section id="view-tools" class="app-view hidden view-fade max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="mb-8">
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-forest-900 dark:text-white mb-2" data-i18n="nav_tools">Tools</h1>
+        <p class="text-slate-600 dark:text-slate-300" data-i18n="tools_subtitle">Every tool runs locally in your browser—fast, accurate, and completely free to use.</p>
+      </div>
+
+      <!-- Search & Category Filters -->
+      <div class="flex flex-col md:flex-row gap-4 mb-8">
+        <div class="relative flex-1 max-w-md">
+          <svg class="w-4 h-4 absolute top-1/2 -translate-y-1/2 start-3.5 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="tools-search-input" type="search" oninput="renderToolsDirectory()" placeholder="Search tools..." class="w-full ps-10 pe-4 py-2.5 rounded-xl bg-white dark:bg-surface-darkcard border border-surface-border dark:border-surface-darkborder text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+        </div>
+        <div id="category-pills" class="flex flex-wrap gap-2">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Tools Grid -->
+      <div id="tools-directory-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Empty State -->
+      <div id="tools-empty-state" class="hidden text-center py-16 bg-white dark:bg-surface-darkcard rounded-2xl border border-dashed border-surface-border dark:border-surface-darkborder">
+        <p class="text-lg font-semibold text-forest-900 dark:text-white mb-1">No matching tools found</p>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">Try clearing your search or selecting a different category.</p>
+        <button onclick="resetToolFilters()" class="px-4 py-2 rounded-lg bg-emerald-500 text-forest-950 font-semibold text-sm">Reset Filters</button>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: DEDICATED TOOL WORKSPACE ==================== -->
+    <section id="view-workspace" class="app-view hidden view-fade max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="no-print mb-6 flex items-center justify-between gap-4">
+        <button onclick="navigate('tools')" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">
+          <svg class="w-4 h-4 rtl:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5m7 7-7-7 7-7"/></svg>
+          <span data-i18n="back_to_tools">Back to all tools</span>
+        </button>
+        <span id="workspace-category-badge" class="text-xs font-semibold px-3 py-1 rounded-full bg-mint-100 dark:bg-forest-800 text-forest-900 dark:text-mint-300"></span>
+      </div>
+
+      <div id="workspace-header" class="no-print mb-8">
+        <h1 id="workspace-title" class="text-2xl sm:text-3xl font-extrabold text-forest-900 dark:text-white mb-2"></h1>
+        <p id="workspace-desc" class="text-slate-600 dark:text-slate-300 max-w-2xl"></p>
+      </div>
+
+      <!-- Dynamic Tool Mount Container -->
+      <div id="tool-mount-point"></div>
+    </section>
+
+    <!-- ==================== VIEW: ABOUT VELTRO ==================== -->
+    <section id="view-about" class="app-view hidden view-fade max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="bg-white dark:bg-surface-darkcard border border-surface-border dark:border-surface-darkborder rounded-3xl p-8 sm:p-12">
+        <span class="text-xs font-bold uppercase tracking-widest text-emerald-600 dark:text-emerald-400">About VELTRO</span>
+        <h1 class="text-3xl sm:text-5xl font-extrabold text-forest-900 dark:text-white mt-3 mb-6 leading-tight">
+          <span class="block" data-i18n="slogan_1">Smart tools.</span>
+          <span class="block text-emerald-600 dark:text-emerald-400" data-i18n="slogan_2">Better work.</span>
+          <span class="block" data-i18n="slogan_3">A better world.</span>
+        </h1>
+        <div class="space-y-4 text-slate-600 dark:text-slate-300 leading-relaxed text-base sm:text-lg">
+          <p>VELTRO is an independent global productivity platform built around a simple belief: everyday work tools should be fast, trustworthy, accessible in your own language, and respectful of your privacy.</p>
+          <p>Whether you are a freelancer pricing your expertise, a small business preparing an invoice, or a student calculating percentages, VELTRO eliminates clutter so you can focus on outcomes that matter.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 mt-10 pt-8 border-t border-surface-border dark:border-surface-darkborder">
+          <div>
+            <h3 class="font-bold text-forest-900 dark:text-white mb-1">Local-First Privacy</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400">Zero forced accounts. Calculations execute directly inside your browser.</p>
+          </div>
+          <div>
+            <h3 class="font-bold text-forest-900 dark:text-white mb-1">Global Accessibility</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400">13 languages with complete Arabic RTL layout support and responsive design.</p>
+          </div>
+          <div>
+            <h3 class="font-bold text-forest-900 dark:text-white mb-1">Radical Transparency</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400">Honest fallbacks, zero fake metrics, and a permanent commitment to humanitarian values.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: MISSION & IMPACT ==================== -->
+    <section id="view-impact" class="app-view hidden view-fade max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
+      <div class="rounded-3xl bg-forest-900 text-white p-8 sm:p-12 border border-forest-700">
+        <span class="inline-block text-xs font-bold uppercase tracking-widest text-mint-300 mb-3">Our Mission & Our Impact</span>
+        <h1 class="text-3xl sm:text-4xl font-extrabold mb-4" data-i18n="mission_heading">Your Success Can Make a Difference.</h1>
+        <p class="text-lg text-slate-200 max-w-2xl leading-relaxed" data-i18n="mission_core">
+          Technology should not only make work easier. It should also help make the world better.
+        </p>
+      </div>
+
+      <!-- 4 Humanitarian Priorities -->
+      <div>
+        <h2 class="text-2xl font-bold text-forest-900 dark:text-white mb-5">Humanitarian Priorities</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="p-6 rounded-2xl bg-white dark:bg-surface-darkcard border border-surface-border dark:border-surface-darkborder">
+            <div class="w-10 h-10 rounded-xl bg-mint-100 dark:bg-forest-800 text-emerald-600 dark:text-mint-300 flex items-center justify-center mb-4 font-bold">01</div>
+            <h3 class="font-bold text-forest-900 dark:text-white mb-1.5">Children's Education</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400">Supporting learning resources and access to education for underserved youth.</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-white dark:bg-surface-darkcard border border-surface-border dark:border-surface-darkborder">
+            <div class="w-10 h-10 rounded-xl bg-mint-100 dark:bg-forest-800 text-emerald-600 dark:text-mint-300 flex items-center justify-center mb-4 font-bold">02</div>
+            <h3 class="font-bold text-forest-900 dark:text-white mb-1.5">Food & Clean Water</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400">Helping communities meet essential daily nutrition and safe drinking water needs.</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-white dark:bg-surface-darkcard border border-surface-border dark:border-surface-darkborder">
+            <div class="w-10 h-10 rounded-xl bg-mint-100 dark:bg-forest-800 text-emerald-600 dark:text-mint-300 flex items-center justify-center mb-4 font-bold">03</div>
+            <h3 class="font-bold text-forest-900 dark:text-white mb-1.5">Healthcare</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400">Contributing toward accessible essential care and medical relief initiatives.</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-white dark:bg-surface-darkcard border border-surface-border dark:border-surface-darkborder">
+            <div class="w-10 h-10 rounded-xl bg-mint-100 dark:bg-forest-800 text-emerald-600 dark:text-mint-300 flex items-center justify-center mb-4 font-bold">04</div>
+            <h3 class="font-bold text-forest-900 dark:text-white mb-1.5">Humanitarian Assistance</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400">Direct relief focused on dignity and resilience for families in crisis.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Future Optional Contribution Model -->
+      <div class="p-8 rounded-3xl bg-white dark:bg-surface-darkcard border border-surface-border dark:border-surface-darkborder">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-100 dark:bg-amber-900/30 text-amber-800 dark:text-amber-300 text-xs font-bold uppercase tracking-wider mb-4">
+          Future Concept Only — Not Active
+        </div>
+        <h2 class="text-2xl font-bold text-forest-900 dark:text-white mb-3">Proposed Optional $2 Contribution Model</h2>
+        <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base max-w-3xl mb-6">
+          In a future version of VELTRO, users who find value in the platform may choose to make an entirely optional $2 contribution. VELTRO will always remain 100% useful without donating, and no payment processing is active in this release.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+          <div class="p-5 rounded-2xl bg-surface-soft dark:bg-surface-dark border border-surface-border dark:border-surface-darkborder">
+            <div class="text-3xl font-extrabold text-forest-900 dark:text-white mb-1">$1</div>
+            <div class="font-semibold text-forest-900 dark:text-white">VELTRO Development</div>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Keeping tools fast, free, ad-free, and expanding language support.</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-mint-100/50 dark:bg-forest-900/50 border border-emerald-500/30">
+            <div class="text-3xl font-extrabold text-emerald-700 dark:text-emerald-400 mb-1">$1</div>
+            <div class="font-semibold text-forest-900 dark:text-white">Humanitarian Support</div>
+            <p class="text-xs text-slate-600 dark:text-slate-300 mt-1">Dedicated separately to verified humanitarian relief partners in the future.</p>
+          </div>
+        </div>
+
+        <p class="text-xs text-slate-500 dark:text-slate-400">
+          Transparency Notice: No donations have been collected, no payment gateway is connected, and no charity partnerships or impact figures are claimed at this stage.
+        </p>
+      </div>
+
+      <!-- Future Verified Impact Reports Placeholder -->
+      <div class="p-8 rounded-3xl border border-dashed border-surface-border dark:border-surface-darkborder bg-surface-soft dark:bg-surface-darkcard/40 text-center">
+        <h3 class="text-lg font-bold text-forest-900 dark:text-white mb-2">Future Verified Impact Reports</h3>
+        <p class="text-sm text-slate-600 dark:text-slate-400 max-w-xl mx-auto">
+          When the optional contribution program launches, verified quarterly receipts and independent partner reports will be published in this space.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: CONTACT ==================== -->
+    <section id="view-contact" class="app-view hidden view-fade max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="bg-white dark:bg-surface-darkcard border border-surface-border dark:border-surface-darkborder rounded-3xl p-8 sm:p-10">
+        <h1 class="text-3xl font-extrabold text-forest-900 dark:text-white mb-2" data-i18n="nav_contact">Contact</h1>
+        <p class="text-sm text-slate-600 dark:text-slate-400 mb-6">
+          Questions, feedback, or tool suggestions? Send us a message below. <span class="font-semibold text-amber-700 dark:text-amber-400">(Demo form: no backend server is connected; submissions are validated and confirmed locally.)</span>
+        </p>
+
+        <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="contact-name" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">Name</label>
+              <input id="contact-name" type="text" required placeholder="Your full name" class="w-full px-4 py-2.5 rounded-xl bg-surface-soft dark:bg-surface-dark border border-surface-border dark:border-surface-darkborder text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            </div>
+            <div>
+              <label for="contact-email" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">Email</label>
+              <input id="contact-email" type="email" required placeholder="you@example.com" class="w-full px-4 py-2.5 rounded-xl bg-surface-soft dark:bg-surface-dark border border-surface-border dark:border-surface-darkborder text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            </div>
+          </div>
+          <div>
+            <label for="contact-subject" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">Subject</label>
+            <input id="contact-subject" type="text" required placeholder="Tool feedback or inquiry" class="w-full px-4 py-2.5 rounded-xl bg-surface-soft dark:bg-surface-dark border border-surface-border dark:border-surface-darkborder text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+          <div>
+            <label for="contact-message" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">Message</label>
+            <textarea id="contact-message" rows="4" required placeholder="Write your message here..." class="w-full px-4 py-2.5 rounded-xl bg-surface-soft dark:bg-surface-dark border border-surface-border dark:border-surface-darkborder text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+          </div>
+          <button type="submit" class="px-6 py-3 rounded-xl bg-forest-900 hover:bg-forest-800 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white dark:text-forest-950 font-semibold text-sm transition-colors">
+            Send Message
+          </button>
+        </form>
+
+        <div id="contact-confirmation" class="hidden mt-6 p-4 rounded-xl bg-mint-100/70 dark:bg-forest-800/60 border border-emerald-500/30 text-sm text-forest-900 dark:text-mint-300">
+          <strong>Message received (local demo):</strong> Your form passed validation and was confirmed locally in your browser. No data was transmitted to an external server.
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: SETTINGS ==================== -->
+    <section id="view-settings" class="app-view hidden view-fade max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="bg-white dark:bg-surface-darkcard border border-surface-border dark:border-surface-darkborder rounded-3xl p-8 sm:p-10 space-y-6">
+        <div>
+          <h1 class="text-3xl font-extrabold text-forest-900 dark:text-white mb-1" data-i18n="nav_settings">Settings</h1>
+          <p class="text-sm text-slate-500 dark:text-slate-400">Preferences are stored locally in your browser.</p>
+        </div>
+
+        <div class="space-y-5 pt-4 border-t border-surface-border dark:border-surface-darkborder">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div class="font-semibold text-forest-900 dark:text-white">Interface Language</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400">Includes complete Arabic RTL layout support.</div>
+            </div>
+            <select id="settings-lang-select" onchange="setLanguage(this.value)" class="px-3.5 py-2 rounded-xl bg-surface-soft dark:bg-surface-dark border border-surface-border dark:border-surface-darkborder text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500">
+              <option value="en">English (en)</option>
+              <option value="ar">العربية (ar - RTL)</option>
+              <option value="fr">Français (fr)</option>
+              <option value="es">Español (es)</option>
+              <option value="de">Deutsch (de)</option>
+              <option value="pt">Português (pt)</option>
+              <option value="it">Italiano (it)</option>
+              <option value="tr">Türkçe (tr)</option>
+              <option value="ru">Русский (ru)</option>
+              <option value="zh">中文 (zh)</option>
+              <option value="ja">日本語 (ja)</option>
+              <option value="ko">한국어 (ko)</option>
+              <option value="hi">हिन्दी (hi)</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div class="font-semibold text-forest-900 dark:text-white">Theme Mode</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400">Switch between Light and Dark aesthetics.</div>
+            </div>
+            <button onclick="toggleTheme()" class="px-4 py-2 rounded-xl border border-surface-border dark:border-surface-darkborder bg-surface-soft dark:bg-surface-dark text-sm font-semibold hover:border-emerald-500 transition-colors">
+              Toggle Light / Dark
+            </button>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div class="font-semibold text-forest-900 dark:text-white">Default Currency</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400">Used as the starting currency inside calculators.</div>
+            </div>
+            <select id="settings-currency-select" onchange="setDefaultCurrency(this.value)" class="px-3.5 py-2 rounded-xl bg-surface-soft dark:bg-surface-dark border border-surface-border dark:border-surface-darkborder text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500">
+              <option value="USD">USD — US Dollar</option>
+              <option value="EUR">EUR — Euro</option>
+              <option value="GBP">GBP — British Pound</option>
+              <option value="DZD">DZD — Algerian Dinar</option>
+              <option value="SAR">SAR — Saudi Riyal</option>
+              <option value="AED">AED — UAE Dirham</option>
+              <option value="JPY">JPY — Japanese Yen</option>
+              <option value="CAD">CAD — Canadian Dollar</option>
+            </select>
+          </div>
+
+          <div class="pt-5 border-t border-surface-border dark:border-surface-darkborder flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div class="font-semibold text-rose-600 dark:text-rose-400">Reset All Local Preferences</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400">Restores English, Light mode, and USD currency.</div>
+            </div>
+            <button onclick="resetAllPreferences()" class="px-4 py-2 rounded-xl border border-rose-300 dark:border-rose-800 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 text-sm font-semibold transition-colors">
+              Reset Preferences
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-surface-border dark:border-surface-darkborder bg-white dark:bg-surface-dark no-print mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-10">
+        <!-- Brand & Official Slogan -->
+        <div class="space-y-4">
+          <div class="flex items-center gap-2.5">
+            <svg class="w-8 h-8" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect width="36" height="36" rx="10" fill="#062c22"/>
+              <path d="M9 11.5L18 26.5L27 11.5H22.2L18 19L13.8 11.5H9Z" fill="#10b981"/>
+              <circle cx="18" cy="9.5" r="2.2" fill="#6ee7b7"/>
+            </svg>
+            <span class="text-lg font-extrabold tracking-tight text-forest-900 dark:text-white">VELTRO</span>
+          </div>
+          <p class="text-sm font-semibold text-forest-900 dark:text-mint-300 leading-snug">
+            <span class="block" data-i18n="slogan_1">Smart tools.</span>
+            <span class="block" data-i18n="slogan_2">Better work.</span>
+            <span class="block" data-i18n="slogan_3">A better world.</span>
+          </p>
+        </div>
+
+        <!-- Navigation -->
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">Platform</h3>
+          <ul class="space-y-2 text-sm">
+            <li><button onclick="navigate('home')" class="hover:text-emerald-600 dark:hover:text-emerald-400" data-i18n="nav_home">Home</button></li>
+            <li><button onclick="navigate('tools')" class="hover:text-emerald-600 dark:hover:text-emerald-400" data-i18n="nav_tools">Tools</button></li>
+            <li><button onclick="navigate('about')" class="hover:text-emerald-600 dark:hover:text-emerald-400" data-i18n="nav_about">About</button></li>
+            <li><button onclick="navigate('impact')" class="hover:text-emerald-600 dark:hover:text-emerald-400" data-i18n="nav_impact">Impact</button></li>
+          </ul>
+        </div>
+
+        <!-- Mission -->
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">Mission</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed" data-i18n="mission_core">
+            Technology should not only make work easier. It should also help make the world better.
+          </p>
+        </div>
+
+        <!-- Contact & Legal -->
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">Contact & Legal</h3>
+          <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-400">
+            <li><button onclick="navigate('contact')" class="hover:text-emerald-600 dark:hover:text-emerald-400" data-i18n="nav_contact">Contact</button></li>
+            <li><button onclick="showToast('Privacy Policy: All calculations run locally in your browser.')" class="hover:text-emerald-600 dark:hover:text-emerald-400">Privacy Policy</button></li>
+            <li><button onclick="showToast('Terms of Service: VELTRO tools are provided free as-is.')" class="hover:text-emerald-600 dark:hover:text-emerald-400">Terms of Service</button></li>
+            <li><button onclick="navigate('impact')" class="hover:text-emerald-600 dark:hover:text-emerald-400">Transparency Notice</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 border-t border-surface-border dark:border-surface-darkborder flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+        <div>© <span id="footer-year"></span> VELTRO. All rights reserved.</div>
+        <div>Local-first · Multilingual · Built for global accessibility</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    /* ------------------------------------------------------------
+     * 1. MULTILINGUAL DICTIONARY (13 Languages, Arabic RTL)
+     * ------------------------------------------------------------ */
+    const I18N = {
+      en: {
+        dir: 'ltr',
+        nav_home: 'Home', nav_tools: 'Tools', nav_about: 'About', nav_impact: 'Impact', nav_contact: 'Contact', nav_settings: 'Settings',
+        slogan_1: 'Smart tools.', slogan_2: 'Better work.', slogan_3: 'A better world.',
+        hero_subtitle: 'Powerful, simple tools designed to save time, simplify everyday work, and help you achieve more.',
+        cta_explore: 'Explore Tools', cta_mission: 'Discover Our Mission',
+        featured_eyebrow: 'Built for real work', featured_title: 'Featured Productivity Tools', view_all_tools: 'View all tools',
+        categories_title: 'Tool Categories', cat_freelance: 'Freelance & Pricing', cat_invoicing: 'Invoicing', cat_finance: 'Finance & Math', cat_conversion: 'Conversion',
+        why_title: 'Why Choose VELTRO?', why_1_t: 'Private by Design', why_1_d: 'All calculations run locally in your browser. Your numbers and invoices stay on your device.',
+        why_2_t: 'Built for the World', why_2_d: '13 languages including full Arabic RTL support and multi-currency workflows.',
+        why_3_t: 'Fast, Honest & Free', why_3_d: 'No bloated accounts or fake metrics. Just crisp, reliable tools ready when you are.',
+        how_title: 'How It Works', how_1_t: 'Pick Your Tool', how_1_d: 'Search or browse by category to open the exact calculator or invoice workspace you need.',
+        how_2_t: 'Enter Your Numbers', how_2_d: 'Get instant, validated results with clear formulas, currency options, and zero page reloads.',
+        how_3_t: 'Export & Move Forward', how_3_d: 'Print or save professional PDF invoices, refine your pricing, and get back to meaningful work.',
+        mission_heading: 'Your Success Can Make a Difference.', mission_core: 'Technology should not only make work easier. It should also help make the world better.',
+        final_cta_title: 'Ready to simplify your work?', tools_subtitle: 'Every tool runs locally in your browser—fast, accurate, and completely free to use.',
+        back_to_tools: 'Back to all tools', open_tool: 'Open Tool', reset: 'Reset',
+        t_hourly_t: 'Hourly Rate Calculator', t_hourly_d: 'Calculate your ideal billable hourly, daily, and weekly rates from your target income.',
+        t_project_t: 'Project Cost Estimator', t_project_d: 'Break projects into tasks, estimate hours, and calculate total project costs instantly.',
+        t_invoice_t: 'Quote & Invoice Maker', t_invoice_d: 'Build professional quotes and invoices with live preview, tax calculation, and PDF print.',
+        t_income_t: 'Time & Income Planner', t_income_d: 'Project daily, weekly, monthly, and yearly income from your working schedule and rate.',
+        t_percent_t: 'Percentage Calculator', t_percent_d: 'Solve X% of Y, increases, decreases, and differences with clear step-by-step formulas.',
+        t_currency_t: 'Currency Converter', t_currency_d: 'Convert across 18 global currencies with transparent reference rates and instant swap.'
+      },
+      ar: {
+        dir: 'rtl',
+        nav_home: 'الرئيسية', nav_tools: 'الأدوات', nav_about: 'عن فيلترو', nav_impact: 'الأثر', nav_contact: 'تواصل معنا', nav_settings: 'الإعدادات',
+        slogan_1: 'أدوات ذكية.', slogan_2: 'عمل أفضل.', slogan_3: 'عالم أفضل.',
+        hero_subtitle: 'أدوات قوية وبسيطة مصممة لتوفير الوقت وتبسيط العمل اليومي ومساعدتك على تحقيق المزيد.',
+        cta_explore: 'استكشف الأدوات', cta_mission: 'اكتشف رسالتنا',
+        featured_eyebrow: 'مصممة للعمل الحقيقي', featured_title: 'أدوات الإنتاجية المميزة', view_all_tools: 'عرض جميع الأدوات',
+        categories_title: 'تصنيفات الأدوات', cat_freelance: 'العمل الحر والتسعير', cat_invoicing: 'الفواتير', cat_finance: 'المالية والرياضيات', cat_conversion: 'التحويل',
+        why_title: 'لماذا تختار فيلترو؟', why_1_t: 'الخصوصية أولاً', why_1_d: 'تعمل جميع الحسابات محلياً في متصفحك. تبقى أرقامك وفواتيرك على جهازك.',
+        why_2_t: 'مصممة للعالم', why_2_d: '13 لغة تشمل دعماً كاملاً للغة العربية من اليمين إلى اليسار وعملات متعددة.',
+        why_3_t: 'سريعة وصادقة ومجانية', why_3_d: 'بدون حسابات معقدة أو أرقام وهمية. أدوات موثوقة وجاهزة متى احتجت إليها.',
+        how_title: 'كيف تعمل المنصة', how_1_t: 'اختر أداتك', how_1_d: 'ابحث أو تصفح حسب التصنيف لفتح الحاسبة أو مساحة العمل المطلوبة.',
+        how_2_t: 'أدخل أرقامك', how_2_d: 'احصل على نتائج فورية مع صيغ واضحة وخيارات عملات متنوعة.',
+        how_3_t: 'صدّر وتابع عملك', how_3_d: 'اطبع أو احفظ فواتير احترافية بصيغة PDF بكل سهولة.',
+        mission_heading: 'نجاحك يمكن أن يصنع فرقاً.', mission_core: 'لا ينبغي للتكنولوجيا أن تجعل العمل أسهل فحسب، بل يجب أن تساعد أيضاً في جعل العالم أفضل.',
+        final_cta_title: 'هل أنت مستعد لتبسيط عملك؟', tools_subtitle: 'جميع الأدوات تعمل محلياً في متصفحك بسرعة ودقة ومجاناً بالكامل.',
+        back_to_tools: 'العودة إلى جميع الأدوات', open_tool: 'افتح الأداة', reset: 'إعادة تعيين',
+        t_hourly_t: 'حاسبة الأجر بالساعة', t_hourly_d: 'احسب سعرك المثالي بالساعة واليوم والأسبوع بناءً على دخلك المستهدف.',
+        t_project_t: 'مقدّر تكلفة المشروع', t_project_d: 'قسّم المشاريع إلى مهام وقدّر الساعات والتكلفة الإجمالية فوراً.',
+        t_invoice_t: 'منشئ الفواتير وعروض الأسعار', t_invoice_d: 'أنشئ فواتير احترافية مع معاينة فورية وحساب الضرائب والطباعة كـ PDF.',
+        t_income_t: 'مخطط الوقت والدخل', t_income_d: 'توقع دخلك اليومي والأسبوعي والشهري والسنوي من جدول عملك.',
+        t_percent_t: 'حاسبة النسبة المئوية', t_percent_d: 'احسب النسبة المئوية والزيادة والنقصان والفرق مع شرح واضح للعملية.',
+        t_currency_t: 'محوّل العملات', t_currency_d: 'حوّل بين 18 عملة عالمية باستخدام أسعار مرجعية واضحة وشفافة.'
+      },
+      fr: {
+        dir: 'ltr',
+        nav_home: 'Accueil', nav_tools: 'Outils', nav_about: 'À propos', nav_impact: 'Impact', nav_contact: 'Contact', nav_settings: 'Paramètres',
+        slogan_1: 'Des outils intelligents.', slogan_2: 'Un meilleur travail.', slogan_3: 'Un monde meilleur.',
+        hero_subtitle: 'Des outils puissants et simples conçus pour gagner du temps, simplifier le travail quotidien et accomplir davantage.',
+        cta_explore: 'Explorer les outils', cta_mission: 'Découvrir notre mission',
+        featured_eyebrow: 'Conçu pour le vrai travail', featured_title: 'Outils de productivité phares', view_all_tools: 'Voir tous les outils',
+        categories_title: 'Catégories', cat_freelance: 'Freelance & Tarifs', cat_invoicing: 'Facturation', cat_finance: 'Finance & Maths', cat_conversion: 'Conversion',
+        why_title: 'Pourquoi choisir VELTRO ?', why_1_t: 'Confidentialité locale', why_1_d: 'Tous les calculs s’exécutent dans votre navigateur.',
+        why_2_t: 'Conçu pour le monde', why_2_d: '13 langues dont l’arabe RTL et plusieurs devises.',
+        why_3_t: 'Rapide et transparent', why_3_d: 'Sans compte obligatoire ni statistiques fictives.',
+        how_title: 'Comment ça marche', how_1_t: 'Choisissez un outil', how_1_d: 'Parcourez les catégories ou recherchez.',
+        how_2_t: 'Entrez vos données', how_2_d: 'Résultats instantanés et formules claires.',
+        how_3_t: 'Exportez et avancez', how_3_d: 'Imprimez vos factures en PDF en un clic.',
+        mission_heading: 'Votre réussite peut faire la différence.', mission_core: 'La technologie ne devrait pas seulement faciliter le travail. Elle devrait aussi contribuer à un monde meilleur.',
+        final_cta_title: 'Prêt à simplifier votre travail ?', tools_subtitle: 'Tous les outils fonctionnent localement dans votre navigateur.',
+        back_to_tools: 'Retour aux outils', open_tool: 'Ouvrir', reset: 'Réinitialiser',
+        t_hourly_t: 'Calculateur de taux horaire', t_hourly_d: 'Calculez votre taux horaire, journalier et hebdomadaire idéal.',
+        t_project_t: 'Estimateur de coût projet', t_project_d: 'Estimez le coût total de vos projets tâche par tâche.',
+        t_invoice_t: 'Devis & Factures', t_invoice_d: 'Créez des factures professionnelles avec aperçu et export PDF.',
+        t_income_t: 'Planificateur temps & revenus', t_income_d: 'Estimez vos revenus quotidiens, hebdomadaires, mensuels et annuels.',
+        t_percent_t: 'Calculateur de pourcentage', t_percent_d: 'Calculez pourcentages, augmentations, baisses et écarts.',
+        t_currency_t: 'Convertisseur de devises', t_currency_d: 'Convertissez 18 devises mondiales avec taux de référence clairs.'
+      },
+      es: {
+        dir: 'ltr',
+        nav_home: 'Inicio', nav_tools: 'Herramientas', nav_about: 'Acerca de', nav_impact: 'Impacto', nav_contact: 'Contacto', nav_settings: 'Ajustes',
+        slogan_1: 'Herramientas inteligentes.', slogan_2: 'Mejor trabajo.', slogan_3: 'Un mundo mejor.',
+        hero_subtitle: 'Herramientas potentes y simples diseñadas para ahorrar tiempo, simplificar el trabajo diario y lograr más.',
+        cta_explore: 'Explorar herramientas', cta_mission: 'Descubre nuestra misión',
+        mission_heading: 'Tu éxito puede marcar la diferencia.', mission_core: 'La tecnología no solo debe facilitar el trabajo. También debe ayudar a hacer del mundo un lugar mejor.',
+        back_to_tools: 'Volver a herramientas', open_tool: 'Abrir', reset: 'Restablecer'
+      },
+      de: {
+        dir: 'ltr',
+        nav_home: 'Start', nav_tools: 'Tools', nav_about: 'Über uns', nav_impact: 'Wirkung', nav_contact: 'Kontakt', nav_settings: 'Einstellungen',
+        slogan_1: 'Smarte Tools.', slogan_2: 'Bessere Arbeit.', slogan_3: 'Eine bessere Welt.',
+        cta_explore: 'Tools entdecken', cta_mission: 'Unsere Mission', back_to_tools: 'Zurück zu den Tools', open_tool: 'Öffnen', reset: 'Zurücksetzen'
+      },
+      pt: {
+        dir: 'ltr',
+        nav_home: 'Início', nav_tools: 'Ferramentas', nav_about: 'Sobre', nav_impact: 'Impacto', nav_contact: 'Contato', nav_settings: 'Configurações',
+        slogan_1: 'Ferramentas inteligentes.', slogan_2: 'Trabalho melhor.', slogan_3: 'Um mundo melhor.',
+        cta_explore: 'Explorar ferramentas', cta_mission: 'Nossa missão', back_to_tools: 'Voltar às ferramentas', open_tool: 'Abrir', reset: 'Redefinir'
+      },
+      it: {
+        dir: 'ltr',
+        nav_home: 'Home', nav_tools: 'Strumenti', nav_about: 'Chi siamo', nav_impact: 'Impatto', nav_contact: 'Contatti', nav_settings: 'Impostazioni',
+        slogan_1: 'Strumenti intelligenti.', slogan_2: 'Lavoro migliore.', slogan_3: 'Un mondo migliore.',
+        cta_explore: 'Esplora strumenti', cta_mission: 'La nostra missione', back_to_tools: 'Torna agli strumenti', open_tool: 'Apri', reset: 'Azzera'
+      },
+      tr: {
+        dir: 'ltr',
+        nav_home: 'Ana Sayfa', nav_tools: 'Araçlar', nav_about: 'Hakkında', nav_impact: 'Etki', nav_contact: 'İletişim', nav_settings: 'Ayarlar',
+        slogan_1: 'Akıllı araçlar.', slogan_2: 'Daha iyi iş.', slogan_3: 'Daha iyi bir dünya.',
+        cta_explore: 'Araçları Keşfet', cta_mission: 'Misyonumuz', back_to_tools: 'Tüm araçlara dön', open_tool: 'Aç', reset: 'Sıfırla'
+      },
+      ru: {
+        dir: 'ltr',
+        nav_home: 'Главная', nav_tools: 'Инструменты', nav_about: 'О нас', nav_impact: 'Миссия', nav_contact: 'Контакты', nav_settings: 'Настройки',
+        slogan_1: 'Умные инструменты.', slogan_2: 'Лучшая работа.', slogan_3: 'Лучший мир.',
+        cta_explore: 'Открыть инструменты', cta_mission: 'Наша миссия', back_to_tools: 'Назад к инструментам', open_tool: 'Открыть', reset: 'Сброс'
+      },
+      zh: {
+        dir: 'ltr',
+        nav_home: '首页', nav_tools: '工具', nav_about: '关于', nav_impact: '影响力', nav_contact: '联系', nav_settings: '设置',
+        slogan_1: '智能工具。', slogan_2: '更高效的工作。', slogan_3: '更美好的世界。',
+        cta_explore: '探索工具', cta_mission: '了解我们的使命', back_to_tools: '返回全部工具', open_tool: '打开', reset: '重置'
+      },
+      ja: {
+        dir: 'ltr',
+        nav_home: 'ホーム', nav_tools: 'ツール', nav_about: '概要', nav_impact: 'インパクト', nav_contact: 'お問い合わせ', nav_settings: '設定',
+        slogan_1: 'スマートなツール。', slogan_2: 'より良い仕事。', slogan_3: 'より良い世界。',
+        cta_explore: 'ツールを見る', cta_mission: 'ミッションを見る', back_to_tools: 'ツール一覧へ', open_tool: '開く', reset: 'リセット'
+      },
+      ko: {
+        dir: 'ltr',
+        nav_home: '홈', nav_tools: '도구', nav_about: '소개', nav_impact: '임팩트', nav_contact: '문의', nav_settings: '설정',
+        slogan_1: '스마트한 도구.', slogan_2: '더 나은 일.', slogan_3: '더 나은 세상.',
+        cta_explore: '도구 탐색', cta_mission: '미션 보기', back_to_tools: '모든 도구로 돌아가기', open_tool: '열기', reset: '초기화'
+      },
+      hi: {
+        dir: 'ltr',
+        nav_home: 'होम', nav_tools: 'टूल', nav_about: 'हमारे बारे में', nav_impact: 'प्रभाव', nav_contact: 'संपर्क', nav_settings: 'सेटिंग्स',
+        slogan_1: 'स्मार्ट टूल।', slogan_2: 'बेहतर काम।', slogan_3: 'एक बेहतर दुनिया।',
+        cta_explore: 'टूल देखें', cta_mission: 'हमारा मिशन जानें', back_to_tools: 'सभी टूल पर वापस जाएं', open_tool: 'खोलें', reset: 'रीसेट'
+      }
+    };
+
+    function t(key) {
+      const lang = state.lang;
+      return (I18N[lang] && I18N[lang][key]) || I18N.en[key] || key;
+    }
+
+    /* ------------------------------------------------------------
+     * 2. STATE & TOOL CATALOG
+     * ------------------------------------------------------------ */
+    const state = {
+      lang: localStorage.getItem('veltro_lang') || 'en',
+      theme: localStorage.getItem('veltro_theme') || 'light',
+      currency: localStorage.getItem('veltro_currency') || 'USD',
+      activeCategory: 'All',
+      activeView: 'home',
+      activeToolId: null
+    };
+
+    const TOOLS = [
+      {
+        id: 'hourly',
+        titleKey: 't_hourly_t',
+        descKey: 't_hourly_d',
+        category: 'Freelance & Pricing',
+        icon: '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>'
+      },
+      {
+        id: 'project',
+        titleKey: 't_project_t',
+        descKey: 't_project_d',
+        category: 'Freelance & Pricing',
+        icon: '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>'
+      },
+      {
+        id: 'invoice',
+        titleKey: 't_invoice_t',
+        descKey: 't_invoice_d',
+        category: 'Invoicing',
+        icon: '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/></svg>'
+      },
+      {
+        id: 'income',
+        titleKey: 't_income_t',
+        descKey: 't_income_d',
+        category: 'Freelance & Pricing',
+        icon: '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" x2="12" y1="2" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>'
+      },
+      {
+        id: 'percent',
+        titleKey: 't_percent_t',
+        descKey: 't_percent_d',
+        category: 'Finance & Math',
+        icon: '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" x2="5" y1="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>'
+      },
+      {
+        id: 'currency',
+        titleKey: 't_currency_t',
+        descKey: 't_currency_d',
+        category: 'Conversion',
+        icon: '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>'
+      }
+    ];
+
+    const CURRENCY_RATES = {
+      USD: 1.0, EUR: 0.92, GBP: 0.79, JPY: 151.5, CAD: 1.38, AUD: 1.52,
+      CHF: 0.88, CNY: 7.22, INR: 84.1, BRL: 5.75, TRY: 34.2, RUB: 96.5,
+      KRW: 1380.0, SAR: 3.75, AED: 3.67, DZD: 133.8, MAD: 9.85, EGP: 48.7
+    };
+
+    const CURRENCY_SYMBOLS = {
+      USD: '$', EUR: '€', GBP: '£', JPY: '¥', CAD: 'CA$', AUD: 'A$',
+      CHF: 'CHF ', CNY: '¥', INR: '₹', BRL: 'R$', TRY: '₺', RUB: '₽',
+      KRW: '₩', SAR: 'SAR ', AED: 'AED ', DZD: 'DZD ', MAD: 'MAD ', EGP: 'EGP '
+    };
+
+    function fmtMoney(amount, currency) {
+      const sym = CURRENCY_SYMBOLS[currency] || (currency + ' ');
+      const num = Number.isFinite(amount) ? amount : 0;
+      return sym + num.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function currencyOptionsHTML(selected) {
+      return Object.keys(CURRENCY_RATES).map(c =>
+        `<option value="${c}" ${c === selected ? 'selected' : ''}>${c}</option>`
+      ).join('');
+    }
+
+    /* ------------------------------------------------------------
+     * 3. CORE UI HELPERS (Navigation, Theme, Language, Toast)
+     * ------------------------------------------------------------ */
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'pointer-events-auto px-4 py-3 rounded-xl bg-forest-900 dark:bg-emerald-500 text-white dark:text-forest-950 text-sm font-medium shadow-lg view-fade';
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.2s ease';
+        setTimeout(() => toast.remove(), 220);
+      }, 2800);
+    }
+
+    function applyTheme() {
+      document.documentElement.classList.toggle('dark', state.theme === 'dark');
+    }
+
+    function toggleTheme() {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      localStorage.setItem('veltro_theme', state.theme);
+      applyTheme();
+    }
+
+    function setLanguage(lang) {
+      if (!I18N[lang]) lang = 'en';
+      state.lang = lang;
+      localStorage.setItem('veltro_lang', lang);
+      document.documentElement.lang = lang;
+      document.documentElement.dir = I18N[lang].dir || 'ltr';
+      const hSel = document.getElementById('header-lang-select');
+      const sSel = document.getElementById('settings-lang-select');
+      if (hSel) hSel.value = lang;
+      if (sSel) sSel.value = lang;
+
+      // Update static i18n nodes
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        el.textContent = t(key);
+      });
+
+      renderHomeFeaturedTools();
+      renderToolsDirectory();
+      if (state.activeView === 'workspace' && state.activeToolId) {
+        const tool = TOOLS.find(x => x.id === state.activeToolId);
+        if (tool) {
+          document.getElementById('workspace-title').textContent = t(tool.titleKey);
+          document.getElementById('workspace-desc').textContent = t(tool.descKey);
+        }
+      }
+    }
+
+    function setDefaultCurrency(cur) {
+      state.currency = cur;
+      localStorage.setItem('veltro_currency', cur);
+      showToast(`Default currency set to ${cur}`);
+    }
+
+    function resetAllPreferences() {
+      localStorage.removeItem('veltro_lang');
+      localStorage.removeItem('veltro_theme');
+      localStorage.removeItem('veltro_currency');
+      state.lang = 'en';
+      state.theme = 'light';
+      state.currency = 'USD';
+      applyTheme();
+      setLanguage('en');
+      const sc = document.getElementById('settings-currency-select');
+      if (sc) sc.value = 'USD';
+      showToast('All local preferences reset to defaults.');
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobile-drawer').classList.toggle('hidden');
+    }
+
+    function navigate(view) {
+      state.activeView = view;
+      document.querySelectorAll('.app-view').forEach(sec => sec.classList.add('hidden'));
+      const target = document.getElementById(`view-${view}`);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-link').forEach(btn => {
+        const isActive = btn.getAttribute('data-nav') === view;
+        btn.className = isActive
+          ? 'nav-link px-3.5 py-2 rounded-lg text-sm font-semibold bg-mint-100/80 dark:bg-forest-800 text-forest-900 dark:text-mint-300 transition-colors'
+          : 'nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-surface-soft dark:hover:bg-surface-darkcard transition-colors';
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openToolsCategory(cat) {
+      state.activeCategory = cat;
+      navigate('tools');
+      renderToolsDirectory();
+    }
+
+    function resetToolFilters() {
+      state.activeCategory = 'All';
+      document.getElementById('tools-search-input').value = '';
+      renderToolsDirectory();
+    }
+
+    /* ------------------------------------------------------------
+     * 4. TOOL CARDS & DIRECTORY RENDERING
+     * ------------------------------------------------------------ */
+    function toolCardHTML(tool) {
+      return `
+        <button type="button" onclick="openTool('${tool.id}')" class="text-start group p-6 rounded-2xl bg-white dark:bg-surface-darkcard border border-surface-border dark:border-surface-darkborder hover:border-emerald-500/70 hover:shadow-md transition-all flex flex-col justify-between h-full">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <div class="w-11 h-11 rounded-xl bg-mint-100 dark:bg-forest-800 text-forest-900 dark:text-mint-300 flex items-center justify-center group-hover:bg-emerald-500 group-hover:text-forest-950 transition-colors">
+                ${tool.icon}
+              </div>
+              <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-surface-soft dark:bg-surface-dark text-slate-600 dark:text-slate-300">${tool.category}</span>
+            </div>
+            <h3 class="text-lg font-bold text-forest-900 dark:text-white mb-2 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">${t(tool.titleKey)}</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-5">${t(tool.descKey)}</p>
+          </div>
+          <div class="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-600 dark:text-emerald-400">
+            <span>${t('open_tool')}</span>
+            <svg class="w-4 h-4 rtl:rotate-180 transition-transform group-hover:translate-x-1 rtl:group-hover:-translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+          </div>
+        </button>
+      `;
+    }
+
+    function renderHomeFeaturedTools() {
+      const container = document.getElementById('home-featured-tools');
+      if (container) container.innerHTML = TOOLS.map(toolCardHTML).join('');
+    }
+
+    function renderToolsDirectory() {
+      const categories = ['All', 'Freelance & Pricing', 'Invoicing', 'Finance & Math', 'Conversion'];
+      const pillsEl = document.getElementById('category-pills');
+      if (pillsEl) {
+        pillsEl.innerHTML = categories.map(cat => {
+          const active = state.activeCategory === cat;
+          return `<button onclick="state.activeCategory='${cat}'; renderToolsDirectory()" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-colors ${active ? 'bg-forest-900 dark:bg-emerald-500 text-white dark:text-forest-950' : 'bg-white dark:bg-surface-darkcard border border-surface-border dark:border-surface-darkborder text-slate-600 dark:text-slate-300 hover:border-emerald-500'}">${cat}</button>`;
+        }).join('');
+      }
+
+      const query = (document.getElementById('tools-search-input')?.value || '').trim().toLowerCase();
+      const filtered = TOOLS.filter(tool => {
+        const matchCat = state.activeCategory === 'All' || tool.category === state.activeCategory;
+        const text = (t(tool.titleKey) + ' ' + t(tool.descKey) + ' ' + tool.category).toLowerCase();
+        return matchCat && (!query || text.includes(query));
+      });
+
+      const grid = document.getElementById('tools-directory-grid');
+      const empty = document.getElementById('tools-empty-state');
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+      } else {
+        empty.classList.add('hidden');
+        grid.innerHTML = filtered.map(toolCardHTML).join('');
+      }
+    }
+
+    /* ------------------------------------------------------------
+     * 5. OPEN & MOUNT THE 6 FUNCTIONAL TOOLS
+     * ------------------------------------------------------------ */
+    function openTool(id) {
+      const tool = TOOLS.find(x => x.id === id);
+      if (!tool) return;
+      state.activeToolId = id;
+      document.getElementById('workspace-category-badge').textContent = tool.category;
+      document.getElementById('workspace-title').textContent = t(tool.titleKey);
+      document.getElementById('workspace-desc').textContent = t(tool.descKey);
+      const mount = document.getElementById('tool-mount-point');
+
+      if (id === 'hourly') mountHourlyRateTool(mount);
+      else if (id === 'project') mountProjectEstimatorTool(mount);
+      else if (id === 'invoice') mountInvoiceMakerTool(mount);
+      else if (id === 'income') mountIncomePlannerTool(mount);
+      else if (id === 'percent') mountPercentageTool(mount);
+      else if (id === 'currency') mountCurrencyConverterTool(mount);
+
+      navigate('workspace');
+    }
+
+    /* --- TOOL A: HOURLY RATE CALCULATOR --- */
+    function mountHourlyRateTool(el) {
+      el.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-7 bg-white dark:bg-surface-darkcard border border-surface-border dark:border-surface-darkborder rounded-2xl p-6 space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold uppercase text-slate-500 mb-1.5">Desired Income</label>
+                <input id="hr-income" type="number" min="0" value="60000" oninput="calcHourlyRate()" class="w-full px-3.5 py-2.5 rounded-xl bg-surface-soft dark:bg-surface-dark border border-surface-border dark:border-surface-darkborder text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold uppercase text-slate-500 mb-1.5">Income Period</label>
+                <select id="hr-period" onchange="calcHourlyRate()" class="w-full px-3.5 py-2.5 rounded-xl bg-surface-soft dark:bg-surface-dark border border-surface-border dark:border-surface-darkborder text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                  <option value="year" selected>Per Year (Annual)</option>
+                  <option value="month">Per Month</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold uppercase text-slate-500 mb-1.5">Working Hours / Day</label>
+                <input id="hr-hours-day" type="number" min="1" max="24" step="0.5" value="7" oninput="calcHourlyRate()" class="w-full px-3.5 py-2.5 rounded-xl bg-surface-soft dark:bg-surface-dark border border-surface-border dark:border-surface-darkborder text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold uppercase text-slate-500 mb-1.5">Working Days / Week</label>
+                <input id="hr-days-week" type="number" min="1" max="7" value="5" oninput="calcHourlyRate()" class="w-full px-3.5 py-2.5 rounded-xl bg-surface-soft dark:bg-surface-dark border border-surface-border dark:border-surface-darkborder text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold uppercase text-slate-500 mb-1.5">Days Off / Year (Vacation + Holidays)</label>
+                <input id="hr-days-off" type="number" min="0" max="250" value="25" oninput="calcHourlyRate()" class="w-full px-3.5 py-2.5 rounded-xl bg-surface-soft dark:bg-surface-dark border border-surface-border dark:border-surface-darkborder text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold uppercase text-slate-500 mb-1.5">Currency</label>
+                <select id="hr-currency" onchange="calcHourlyRate()" class="w-full px-3.5 py-2.5 rounded-xl bg-surface-soft dark:bg-surface-dark border border-surface-border dark:border-surface-darkborder text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                  ${currencyOptionsHTML(state.currency)}
+                </select>
+              </div>
+            </div>
+            <div class="pt-2">
+              <button onclick="mountHourlyRateTool(document.getElementById('tool-mount-point'))" class="px-4 py-2 rounded-xl border border-surface-border dark:border-surface-darkborder text-sm font-semibold hover:bg-surface-soft dark:hover:bg-surface-dark">${t('reset')}</button>
+            </div>
+          </div>
+          <div class="lg:col-span-5 bg-forest-900 text-white rounded-2xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="text-xs font-bold uppercase tracking-widest text-mint-300 mb-1">Recommended Hourly Rate</div>
+              <div id="hr-out-hourly" class="text-4xl sm:text-5xl font-extrabold text-emerald-400 mb-6">$0.00</div>
+              <div class="space-y-3 text-sm border-t border-forest-700 pt-5">
+                <div class="flex justify-between"><span class="text-slate-300">Daily Rate</span><strong id="hr-out-daily">$0.00</strong></div>
+                <div class="flex justify-between"><span class="text-slate-300">Weekly Income</span><strong id="hr-out-weekly">$0.00</strong></div>
+                <div class="flex justify-between"><span class="text-slate-300">Monthly Income</span><strong id="hr-out-monthly">$0.00</strong></div>
+                <div class="flex justify-between"><span class="text-slate-300">Annual Billable Hours</span><strong id="hr-out-hours">0 hrs</strong></div>
+              </div>
+            </div>
+            <p class="text-xs text-slate-400 mt-6">Based on 52 weeks minus your specified days off.</p>
+          </div>
+        </div>
+      `;
+      calcHourlyRate();
+    }
+
+    function calcHourlyRate() {
+      const income = Math.max(0, parseFloat(document.getElementById('hr-income')?.value) || 0);
+      const period = document.getElementById('hr-period')?.value || 'year';
+      const hrsDay = Math.max(0.5, parseFloat(document.getElementById('hr-hours-day')?.value) || 1);
+      const daysWeek = Math.min(7, Math.max(1, parseFloat(document.getElementById('hr-days-week')?.value) || 1));
+      const daysOff = Math.max(0, parseFloat(document.getElementById('hr-days-off')?.value) || 0);
+      const cur = document.getElementById('hr-currency')?.value || state.currency;
+
+      const annualIncome = period === 'month' ? income * 12 : income;
+      const workingDaysYear = Math.max(1, (daysWeek * 52) - daysOff);
+      const billableHours = workingDaysYear * hrsDay;
+      const hourly = annualIncome / billableHours;
+
+      document.getElementById('hr-out-hourly').textContent = fmtMoney(hourly, cur);
+      document.getElementById('hr-out-daily').textContent = fmtMoney(hourly * hrsDay, cur);
+      document.getElementById('hr-out-weekly').textContent = fmtMoney(annualIncome / 52, cur);
+      document.getElementById('hr-out-monthly').textContent = fmtMoney(annualIncome / 12, cur);
+      document.getElementById('hr-out-hours').textContent = Math.round(billableHours).toLocaleString() + ' hrs';
+    }
+
+    /* --- TOOL B: PROJECT COST ESTIMATOR --- */
+    let projectTasks = [
+      { desc: 'Discovery & Architecture', hours: 8, rate: 75 },
+      { desc: 'UI/UX Design & Prototyping', hours: 16, rate: 70 },
+      { desc: 'Development & QA Testing', hours: 24, rate: 85 }
+    ];
+
+    function mountProjectEstimatorTool(el) {
+      el.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-8 bg-white dark:bg-surface-darkcard border border-surface-border dark:border-surface-darkborder rounded-2xl p-6">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+              <div class="flex items-center gap-2">
+                <label class="text-xs font-semibold uppercase text-slate-500">Currency</label>
+                <select id="proj-currency" onchange="renderProjectTasks()" class="px-3 py-1.5 rounded-lg bg-surface-soft dark:bg-surface-dark border border-surface-border dark:border-surface-darkborder text-sm font-medium">
+                  ${currencyOptionsHTML(state.currency)}
+                </select>
+              </div>
+              <div class="flex gap-2">
+                <button onclick="addProjectTask()" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-forest-950 font-semibold text-sm">+ Add Task</button>
+                <button onclick="resetProjectTasks()" class="px-4 py-2 rounded-xl border border-surface-border dark:border-surface-darkborder text-sm font-semibold">${t('reset')}</button>
+              </div>
+            </div>
+            <div id="project-tasks-list" class="space-y-3"></div>
+          </div>
+          <div class="lg:col-span-4 bg-forest-900 text-white rounded-2xl p-6 h-fit">
+            <div class="text-xs font-bold uppercase tracking-widest text-mint-300 mb-1">Estimated Total Cost</div>
+            <div id="proj-total-cost" class="text-4xl font-extrabold text-emerald-400 mb-6">$0.00</div>
+            <div class="space-y-3 text-sm border-t border-forest-700 pt-4">
+              <div class="flex justify-between"><span class="text-slate-300">Total Tasks</span><strong id="proj-total-count">0</strong></div>
+              <div class="flex justify-between"><span class="text-slate-300">Total Hours</span><strong id="proj-total-hours">0 hrs</strong></div>
+              <div class="flex justify-between"><span class="text-slate-300">Blended Rate</span><strong id="proj-avg-rate">$0.00/hr</strong></div>
+            </div>
+          </div>
+        </div>
+      `;
+      renderProjectTasks();
+    }
+
+    function renderProjectTasks() {
+      const cur = document.getElementById('proj-currency')?.value || state.currency;
+      const list = document.getElementById('project-tasks-list');
+      if (!list) return;
+      let totalHours = 0, totalCost = 0;
+
+      list.innerHTML = projectTasks.map((task, idx) => {
+        const cost = (parseFloat(task.hours) || 0) * (parseFloat(task.rate) || 0);
+        totalHours += parseFloat(task.hours) || 0;
+        totalCost += cost;
+        return `
+          <div class="p-3.5 rounded-xl bg-surface-soft dark:bg-surface-dark border border-surface-border dark:border-surface-darkborder grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
+            <input type="text" value="${task.desc.replace(/"/g, '&quot;')}" oninput="projectTasks[${idx}].desc=this.value" placeholder="Task description" class="sm:col-span-5 px-3 py-2 rounded-lg bg-white dark:bg-surface-darkcard border border-surface-border dark:border-surface-darkborder text-sm" />
+            <input type="number" min="0" step="0.5" value="${task.hours}" oninput="projectTasks[${idx}].hours=parseFloat(this.value)||0; renderProjectTasks()" title="Hours" class="sm:col-span-2 px-3 py-2 rounded-lg bg-white dark:bg-surface-darkcard border border-surface-border dark:border-surface-darkborder text-sm" />
+            <input type="number" min="0" step="1" value="${task.rate}" oninput="projectTasks[${idx}].rate=parseFloat(this.value)||0; renderProjectTasks()" title="Rate" class="sm:col-span-2 px-3 py-2 rounded-lg bg-white dark:bg-surface-darkcard border border-surface-border dark:border-surface-darkborder text-sm" />
+            <div class="sm:col-span-2 text-sm font-bold text-forest-900 dark:text-mint-300 text-end">${fmtMoney(cost, cur)}</div>
+            <button onclick="projectTasks.splice(${idx},1); renderProjectTasks()" class="sm:col-span-1 text-rose-500 hover:text-rose-600 text-xs font-bold justify-self-end" title="Remove">✕</button>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('proj-total-cost').textContent = fmtMoney(totalCost, cur);
+      document.getElementById('proj-total-count').textContent = projectTasks.length;
+      document.getElementById('proj-total-hours').textContent = totalHours.toFixed(1) + ' hrs';
+      document.getElementById('proj-avg-rate').textContent = fmtMoney(totalHours > 0 ? totalCost / totalHours : 0, cur) + '/hr';
+    }
+
+    function addProjectTask() {
+      projectTasks.push({ desc: 'New task', hours: 4, rate: 60 });
+      renderProjectTasks();
+    }
+    function resetProjectTasks() {
+      projectTasks = [{ desc: 'Discovery & Planning', hours: 8, rate: 75 }];
+      renderProjectTasks();
+    }
+
+    /* --- TOOL C: QUOTE & INVOICE MAKER --- */
+    let invoiceItems = [
+      { desc: 'Strategy & Consulting', qty: 1, price: 800 },
+      { desc: 'Design Implementation', qty: 2, price: 450 }
+    ];
+
+    function mountInvoiceMakerTool(el) {
+      const today = new Date().toISOString().split('T')[0];
+      el.innerHTML = `
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+          <!-- Controls -->
+          <div class="xl:col-span-6 no-print bg-white dark:bg-surface-darkcard border border-surface-border dark:border-surface-darkborder rounded-2xl p-6 space-y-4">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <select id="inv-type" onchange="updateInvoicePreview()" class="px-3 py-2 rounded-lg bg-surface-soft dark:bg-surface-dark border border-surface-border dark:border-surface-darkborder text-sm font-semibold">
+                <option value="INVOICE">Invoice</option>
+                <option value="QUOTE">Quote</option>
+              </select>
+              <input id="inv-num" type="text" value="INV-2026-001" oninput="updateInvoicePreview()" class="px-3 py-2 rounded-lg bg-surface-soft dark:bg-surface-dark border border-surface-border dark:border-surface-darkborder text-sm" />
+              <select id="inv-currency" onchange="updateInvoicePreview()" class="px-3 py-2 rounded-lg bg-surface-soft dark:bg-surface-dark border border-surface-border dark:border-surface-darkborder text-sm">
+                ${currencyOptionsHTML(state.currency)}
+              </select>
+              <input id="inv-tax" type="number" min="0" max="100" value="10" oninput="updateInvoicePreview()" placeholder="Tax %" class="px-3 py-2 rounded-lg bg-surface-soft dark:bg-surface-dark border border-surface-border dark:border-surface-darkborder text-sm" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <input id="inv-biz" type="text" value="Studio North" oninput="updateInvoicePreview()" placeholder="Your Business Name" class="px-3 py-2 rounded-lg bg-surface-soft dark:bg-surface-dark border border-surface-border dark:border-surface-darkborder text-sm" />
+              <input id="inv-client" type="text" value="Acme Global LLC" oninput="updateInvoicePreview()" placeholder="Client Name" class="px-3 py-2 rounded-lg bg-surface-soft dark:bg-surface-dark border border-surface-border dark:border-surface-darkborder text-sm" />
+              <input id="inv-date" type="date" value="${today}" oninput="updateInvoicePreview()" class="px-3 py-2 rounded-lg bg-surface-soft dark:bg-surface-dark border border-surface-border dark:border-surface-darkborder text-sm" />
+              <input id="inv-due" type="date" value="${today}" oninput="updateInvoicePreview()" class="px-3 py-2 rounded-lg bg-surface-soft dark:bg-surface-dark border border-surface-border dark:border-surface-darkborder text-sm" />
+            </div>
+
+            <div class="pt-2">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold uppercase text-slate-500">Line Items</span>
+                <button onclick="invoiceItems.push({desc:'Service',qty:1,price:100}); updateInvoicePreview()" class="text-xs font-semibold text-emerald-600 dark:text-emerald-400">+ Add Item</button>
+              </div>
+              <div id="inv-items-editor" class="space-y-2"></div>
+            </div>
+
+            <div class="flex flex-wrap gap-3 pt-4 border-t border-surface-border dark:border-surface-darkborder">
+              <button onclick="window.print()" class="px-5 py-2.5 rounded-xl bg-forest-900 dark:bg-emerald-500 text-white dark:text-forest-950 font-semibold text-sm flex items-center gap-2">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                Print / Export PDF
+              </button>
+            </div>
+          </div>
+
+          <!-- Live Printable Preview -->
+          <div id="invoice-print-area" class="xl:col-span-6 bg-white text-surface-dark border border-surface-border rounded-2xl p-8 shadow-sm">
+            <div class="flex justify-between items-start gap-4 border-b border-slate-200 pb-6 mb-6">
+              <div>
+                <div id="prev-type" class="text-2xl font-extrabold text-forest-900 tracking-tight">INVOICE</div>
+                <div id="prev-num" class="text-sm text-slate-500 font-medium">#INV-2026-001</div>
+              </div>
+              <div class="text-end text-sm">
+                <div id="prev-biz" class="font-bold text-forest-900">Studio North</div>
+                <div class="text-slate-500">Issued: <span id="prev-date">${today}</span></div>
+                <div class="text-slate-500">Due: <span id="prev-due">${today}</span></div>
+              </div>
+            </div>
+
+            <div class="mb-6 text-sm">
+              <div class="text-xs font-bold uppercase text-slate-400 mb-1">Bill To</div>
+              <div id="prev-client" class="font-semibold text-slate-900">Acme Global LLC</div>
+            </div>
+
+            <table class="w-full text-sm mb-6">
+              <thead>
+                <tr class="border-b border-slate-200 text-xs uppercase text-slate-500">
+                  <th class="text-start py-2">Description</th>
+                  <th class="text-end py-2">Qty</th>
+                  <th class="text-end py-2">Price</th>
+                  <th class="text-end py-2">Total</th>
+                </tr>
+              </thead>
+              <tbody id="prev-items-body" class="divide-y divide-slate-100"></tbody>
+            </table>
+
+            <div class="flex justify-end">
+              <div class="w-full max-w-xs space-y-2 text-sm">
+                <div class="flex justify-between text-slate-600"><span>Subtotal</span><span id="prev-subtotal">$0.00</span></div>
+                <div class="flex justify-between text-slate-600"><span>Tax (<span id="prev-tax-pct">10</span>%)</span><span id="prev-tax">$0.00</span></div>
+                <div class="flex justify-between font-extrabold text-lg text-forest-900 pt-2 border-t border-slate-200"><span>Total</span><span id="prev-total">$0.00</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+      updateInvoicePreview();
+    }
+
+    function updateInvoicePreview() {
+      const cur = document.getElementById('inv-currency')?.value || state.currency;
+      const taxPct = Math.max(0, parseFloat(document.getElementById('inv-tax')?.value) || 0);
+      document.getElementById('prev-type').textContent = document.getElementById('inv-type').value;
+      document.getElementById('prev-num').textContent = '#' + document.getElementById('inv-num').value;
+      document.getElementById('prev-biz').textContent = document.getElementById('inv-biz').value;
+      document.getElementById('prev-client').textContent = document.getElementById('inv-client').value;
+      document.getElementById('prev-date').textContent = document.getElementById('inv-date').value;
+      document.getElementById('prev-due').textContent = document.getElementById('inv-due').value;
+      document.getElementById('prev-tax-pct').textContent = taxPct;
+
+      const editor = document.getElementById('inv-items-editor');
+      const tbody = document.getElementById('prev-items-body');
+      let subtotal = 0;
+
+      editor.innerHTML = invoiceItems.map((it, i) => `
+        <div class="grid grid-cols-12 gap-2 items-center">
+          <input value="${it.desc.replace(/"/g, '&quot;')}" oninput="invoiceItems[${i}].desc=this.value; updateInvoicePreview()" class="col-span-6 px-2.5 py-1.5 rounded-lg bg-surface-soft dark:bg-surface-dark border border-surface-border dark:border-surface-darkborder text-xs" />
+          <input type="number" min="0" value="${it.qty}" oninput="invoiceItems[${i}].qty=parseFloat(this.value)||0; updateInvoicePreview()" class="col-span-2 px-2 py-1.5 rounded-lg bg-surface-soft dark:bg-surface-dark border border-surface-border dark:border-surface-darkborder text-xs" />
+          <input type="number" min="0" value="${it.price}" oninput="invoiceItems[${i}].price=parseFloat(this.value)||0; updateInvoicePreview()" class="col-span-3 px-2 py-1.5 rounded-lg bg-surface-soft dark:bg-surface-dark border border-surface-border dark:border-surface-darkborder text-xs" />
+          <button onclick="invoiceItems.splice(${i},1); updateInvoicePreview()" class="col-span-1 text-rose-500 font-bold text-xs">✕</button>
+        </div>
+      `).join('');
+
+      tbody.innerHTML = invoiceItems.map(it => {
+        const line = (it.qty || 0) * (it.price || 0);
+        subtotal += line;
+        return `<tr><td class="py-2.5">${it.desc}</td><td class="py-2.5 text-end">${it.qty}</td><td class="py-2.5 text-end">${fmtMoney(it.price, cur)}</td><td class="py-2.5 text-end font-semibold">${fmtMoney(line, cur)}</td></tr>`;
+      }).join('');
+
+      const tax = subtotal * (taxPct / 100);
+      document.getElementById('prev-subtotal').textContent = fmtMoney(subtotal, cur);
+      document.getElementById('prev-tax').textContent = fmtMoney(tax, cur);
+      document.getElementById('prev-total').textContent = fmtMoney(subtotal + tax, cur);
+    }
+
+    /* --- TOOL D: TIME & INCOME PLANNER --- */
+    function mountIncomePlannerTool(el) {
+      el.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-5 bg-white dark:bg-surface-darkcard border border-surface-border dark:border-surface-darkborder rounded-2xl p-6 space-y-4">
+            <div>
+              <label class="block text-xs font-semibold uppercase text-slate-500 mb-1.5">Hourly Rate</label>
+              <input id="inc-rate" type="number" min="0" value="50" oninput="calcIncomePlanner()" class="w-full px-3.5 py-2.5 rounded-xl bg-surface-soft dark:bg-surface-dark border border-surface-border dark:border-surface-darkborder text-sm font-medium" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold uppercase text-slate-500 mb-1.5">Hours / Day</label>
+              <input id="inc-hrs" type="number" min="0.5" max="24" step="0.5" value="6" oninput="calcIncomePlanner()" class="w-full px-3.5 py-2.5 rounded-xl bg-surface-soft dark:bg-surface-dark border border-surface-border dark:border-surface-darkborder text-sm font-medium" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold uppercase text-slate-500 mb-1.5">Days / Week</label>
+              <input id="inc-days" type="number" min="1" max="7" value="5" oninput="calcIncomePlanner()" class="w-full px-3.5 py-2.5 rounded-xl bg-surface-soft dark:bg-surface-dark border border-surface-border dark:border-surface-darkborder text-sm font-medium" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold uppercase text-slate-500 mb-1.5">Currency</label>
+              <select id="inc-cur" onchange="calcIncomePlanner()" class="w-full px-3.5 py-2.5 rounded-xl bg-surface-soft dark:bg-surface-dark border border-surface-border dark:border-surface-darkborder text-sm font-medium">
+                ${currencyOptionsHTML(state.currency)}
+              </select>
+            </div>
+          </div>
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="p-6 rounded-2xl bg-white dark:bg-surface-darkcard border border-surface-border dark:border-surface-darkborder">
+              <div class="text-xs font-bold uppercase text-slate-500 mb-1">Daily Estimate</div>
+              <div id="inc-out-day" class="text-3xl font-extrabold text-forest-900 dark:text-white">$0.00</div>
+            </div>
+            <div class="p-6 rounded-2xl bg-white dark:bg-surface-darkcard border border-surface-border dark:border-surface-darkborder">
+              <div class="text-xs font-bold uppercase text-slate-500 mb-1">Weekly Estimate</div>
+              <div id="inc-out-wk" class="text-3xl font-extrabold text-forest-900 dark:text-white">$0.00</div>
+            </div>
+            <div class="p-6 rounded-2xl bg-forest-900 text-white border border-forest-700">
+              <div class="text-xs font-bold uppercase text-mint-300 mb-1">Monthly (4.33 wks)</div>
+              <div id="inc-out-mo" class="text-3xl font-extrabold text-emerald-400">$0.00</div>
+            </div>
+            <div class="p-6 rounded-2xl bg-forest-900 text-white border border-forest-700">
+              <div class="text-xs font-bold uppercase text-mint-300 mb-1">Yearly (52 wks)</div>
+              <div id="inc-out-yr" class="text-3xl font-extrabold text-emerald-400">$0.00</div>
+            </div>
+          </div>
+        </div>
+      `;
+      calcIncomePlanner();
+    }
+
+    function calcIncomePlanner() {
+      const rate = Math.max(0, parseFloat(document.getElementById('inc-rate')?.value) || 0);
+      const hrs = Math.max(0, parseFloat(document.getElementById('inc-hrs')?.value) || 0);
+      const days = Math.max(0, parseFloat(document.getElementById('inc-days')?.value) || 0);
+      const cur = document.getElementById('inc-cur')?.value || state.currency;
+      const daily = rate * hrs;
+      const weekly = daily * days;
+      document.getElementById('inc-out-day').textContent = fmtMoney(daily, cur);
+      document.getElementById('inc-out-wk').textContent = fmtMoney(weekly, cur);
+      document.getElementById('inc-out-mo').textContent = fmtMoney(weekly * 4.33, cur);
+      document.getElementById('inc-out-yr').textContent = fmtMoney(weekly * 52, cur);
+    }
+
+    /* --- TOOL E: PERCENTAGE CALCULATOR --- */
+    let pctMode = 'of';
+    function mountPercentageTool(el) {
+      el.innerHTML = `
+        <div class="max-w-2xl bg-white dark:bg-surface-darkcard border border-surface-border dark:border-surface-darkborder rounded-2xl p-6 space-y-5">
+          <div class="flex flex-wrap gap-2">
+            ${[
+              ['of', 'X% of Y'],
+              ['inc', '% Increase'],
+              ['dec', '% Decrease'],
+              ['diff', '% Difference']
+            ].map(([m, label]) => `
+              <button onclick="pctMode='${m}'; mountPercentageTool(document.getElementById('tool-mount-point'))" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold ${pctMode === m ? 'bg-forest-900 dark:bg-emerald-500 text-white dark:text-forest-950' : 'bg-surface-soft dark:bg-surface-dark text-slate-600 dark:text-slate-300'}">${label}</button>
+            `).join('')}
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label id="pct-la" class="block text-xs font-semibold uppercase text-slate-500 mb-1.5">${pctMode === 'of' ? 'Percentage (X%)' : 'Value A (Initial)'}</label>
+              <input id="pct-a" type="number" value="25" oninput="calcPercentage()" class="w-full px-3.5 py-2.5 rounded-xl bg-surface-soft dark:bg-surface-dark border border-surface-border dark:border-surface-darkborder text-sm font-medium" />
+            </div>
+            <div>
+              <label id="pct-lb" class="block text-xs font-semibold uppercase text-slate-500 mb-1.5">${pctMode === 'of' ? 'Number (Y)' : 'Value B (Final)'}</label>
+              <input id="pct-b" type="number" value="200" oninput="calcPercentage()" class="w-full px-3.5 py-2.5 rounded-xl bg-surface-soft dark:bg-surface-dark border border-surface-border dark:border-surface-darkborder text-sm font-medium" />
+            </div>
+          </div>
+          <div class="p-5 rounded-xl bg-forest-900 text-white">
+            <div class="text-xs font-bold uppercase text-mint-300 mb-1">Result</div>
+            <div id="pct-result" class="text-3xl font-extrabold text-emerald-400">0</div>
+            <div id="pct-formula" class="text-xs text-slate-300 mt-2 font-mono"></div>
+          </div>
+        </div>
+      `;
+      calcPercentage();
+    }
+
+    function calcPercentage() {
+      const a = parseFloat(document.getElementById('pct-a')?.value) || 0;
+      const b = parseFloat(document.getElementById('pct-b')?.value) || 0;
+      let res = '', formula = '';
+      if (pctMode === 'of') {
+        const val = (a / 100) * b;
+        res = val.toLocaleString(undefined, { maximumFractionDigits: 4 });
+        formula = `(${a} / 100) × ${b} = ${res}`;
+      } else if (pctMode === 'inc') {
+        const val = a + (a * (b / 100));
+        res = val.toLocaleString(undefined, { maximumFractionDigits: 4 });
+        formula = `${a} + (${a} × ${b}%) = ${res}`;
+      } else if (pctMode === 'dec') {
+        const val = a - (a * (b / 100));
+        res = val.toLocaleString(undefined, { maximumFractionDigits: 4 });
+        formula = `${a} - (${a} × ${b}%) = ${res}`;
+      } else {
+        const avg = (Math.abs(a) + Math.abs(b)) / 2;
+        const val = avg === 0 ? 0 : (Math.abs(a - b) / avg) * 100;
+        res = val.toFixed(2) + '%';
+        formula = `|${a} - ${b}| / ((${a} + ${b}) / 2) × 100 = ${res}`;
+      }
+      document.getElementById('pct-result').textContent = res;
+      document.getElementById('pct-formula').textContent = formula;
+    }
+
+    /* --- TOOL F: CURRENCY CONVERTER --- */
+    function mountCurrencyConverterTool(el) {
+      el.innerHTML = `
+        <div class="max-w-2xl bg-white dark:bg-surface-darkcard border border-surface-border dark:border-surface-darkborder rounded-2xl p-6 space-y-5">
+          <div class="p-3.5 rounded-xl bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800/40 text-xs text-amber-800 dark:text-amber-300 font-medium">
+            Reference rates — live API not configured. Exchange rates shown below are static reference values for estimation only.
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+            <div class="sm:col-span-5">
+              <label class="block text-xs font-semibold uppercase text-slate-500 mb-1.5">Amount</label>
+              <input id="cur-amt" type="number" min="0" value="100" oninput="calcCurrency()" class="w-full px-3.5 py-2.5 rounded-xl bg-surface-soft dark:bg-surface-dark border border-surface-border dark:border-surface-darkborder text-sm font-medium" />
+            </div>
+            <div class="sm:col-span-3">
+              <label class="block text-xs font-semibold uppercase text-slate-500 mb-1.5">From</label>
+              <select id="cur-from" onchange="calcCurrency()" class="w-full px-3 py-2.5 rounded-xl bg-surface-soft dark:bg-surface-dark border border-surface-border dark:border-surface-darkborder text-sm font-medium">
+                ${currencyOptionsHTML(state.currency)}
+              </select>
+            </div>
+            <div class="sm:col-span-1 flex justify-center">
+              <button onclick="swapCurrencies()" class="p-2.5 rounded-xl bg-mint-100 dark:bg-forest-800 text-forest-900 dark:text-mint-300 hover:bg-emerald-500 hover:text-forest-950 transition-colors" title="Swap currencies">⇄</button>
+            </div>
+            <div class="sm:col-span-3">
+              <label class="block text-xs font-semibold uppercase text-slate-500 mb-1.5">To</label>
+              <select id="cur-to" onchange="calcCurrency()" class="w-full px-3 py-2.5 rounded-xl bg-surface-soft dark:bg-surface-dark border border-surface-border dark:border-surface-darkborder text-sm font-medium">
+                ${currencyOptionsHTML(state.currency === 'EUR' ? 'USD' : 'EUR')}
+              </select>
+            </div>
+          </div>
+          <div class="p-6 rounded-xl bg-forest-900 text-white">
+            <div class="text-xs font-bold uppercase text-mint-300 mb-1">Converted Amount</div>
+            <div id="cur-result" class="text-3xl sm:text-4xl font-extrabold text-emerald-400">0.00</div>
+            <div id="cur-rate-line" class="text-xs text-slate-300 mt-2"></div>
+          </div>
+        </div>
+      `;
+      calcCurrency();
+    }
+
+    function swapCurrencies() {
+      const f = document.getElementById('cur-from');
+      const tEl = document.getElementById('cur-to');
+      const tmp = f.value;
+      f.value = tEl.value;
+      tEl.value = tmp;
+      calcCurrency();
+    }
+
+    function calcCurrency() {
+      const amt = Math.max(0, parseFloat(document.getElementById('cur-amt')?.value) || 0);
+      const from = document.getElementById('cur-from')?.value || 'USD';
+      const to = document.getElementById('cur-to')?.value || 'EUR';
+      const inUsd = amt / CURRENCY_RATES[from];
+      const out = inUsd * CURRENCY_RATES[to];
+      const unitRate = (1 / CURRENCY_RATES[from]) * CURRENCY_RATES[to];
+      document.getElementById('cur-result').textContent = fmtMoney(out, to);
+      document.getElementById('cur-rate-line').textContent = `1 ${from} ≈ ${unitRate.toFixed(4)} ${to} (static reference rate)`;
+    }
+
+    /* ------------------------------------------------------------
+     * 6. CONTACT FORM HANDLER
+     * ------------------------------------------------------------ */
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      document.getElementById('contact-confirmation').classList.remove('hidden');
+      e.target.reset();
+      showToast('Contact form validated locally (demo mode).');
+    }
+
+    /* ------------------------------------------------------------
+     * 7. INITIALIZE APP
+     * ------------------------------------------------------------ */
+    document.getElementById('footer-year').textContent = new Date().getFullYear();
+    document.getElementById('settings-currency-select').value = state.currency;
+    applyTheme();
+    setLanguage(state.lang);
+    navigate('home');
+  </script>
+</body>
+</html>
